@@ -1,0 +1,46 @@
+{
+  "measuredAt": "2026-12-19T14:59:18.824Z",
+  "chainId": 97,
+  "rpcEndpoint": "https://bsc-testnet-rpc.publicnode.com",
+  "nymSdkVersion": "@nymproject/mix-fetch@3.1.2",
+  "tunnelBootstrapMs": 14678,
+  "ipSubstitutionProof": {
+    "clearnetClientSubnet": "117.1.92.x/24",
+    "nymExitGatewayIp": "195.238.126.218",
+    "ipSubstituted": true,
+    "clearnetProbeMs": 565,
+    "mixnetProbeMs": 9272
+  },
+  "flows": [
+    {
+      "flowId": "bsc-rpc-block-head",
+      "method": "eth_blockNumber",
+      "target": "https://bsc-testnet-rpc.publicnode.com",
+      "routedViaNym": true,
+      "clearnetMs": 299,
+      "mixnetMs": 22419,
+      "overheadRatio": 74.98,
+      "sampleOutput": "Block #149405310"
+    },
+    {
+      "flowId": "bsc-rpc-gas-oracle",
+      "method": "eth_gasPrice",
+      "target": "https://bsc-testnet-rpc.publicnode.com",
+      "routedViaNym": true,
+      "clearnetMs": 1105,
+      "mixnetMs": 1095,
+      "overheadRatio": 0.99,
+      "sampleOutput": "0.1 Gwei"
+    },
+    {
+      "flowId": "bsc-rpc-erc7984-state",
+      "method": "eth_call (ERC-7984 cUSDCMock)",
+      "target": "https://bsc-testnet-rpc.publicnode.com",
+      "routedViaNym": true,
+      "clearnetMs": 154,
+      "mixnetMs": 1099,
+      "overheadRatio": 7.14,
+      "sampleOutput": "symbol=cUSDCMock"
+    }
+  ]
+}

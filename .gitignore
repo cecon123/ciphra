@@ -1,0 +1,11 @@
+node_modules/
+out/
+cache/
+broadcast/
+web/node_modules/
+web/dist/
+.env
+.env.*
+.local-*
+*.local.json
+.DS_Store
