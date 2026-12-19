@@ -1,15 +1,26 @@
 {
-  "measuredAt": "2026-12-19T14:59:18.824Z",
+  "measuredAt": "2026-12-19T15:51:51.389Z",
+  "nodeVersion": "26.13.1",
   "chainId": 97,
   "rpcEndpoint": "https://bsc-testnet-rpc.publicnode.com",
   "nymSdkVersion": "@nymproject/mix-fetch@3.1.2",
-  "tunnelBootstrapMs": 14678,
-  "ipSubstitutionProof": {
-    "clearnetClientSubnet": "117.1.92.x/24",
-    "nymExitGatewayIp": "195.238.126.218",
-    "ipSubstituted": true,
-    "clearnetProbeMs": 565,
-    "mixnetProbeMs": 9272
+  "tunnelBootstrapMs": 15435,
+  "sourceIpCheck": {
+    "echoService": "https://api.ipify.org",
+    "directClientIpRedactedRfc5737": "203.0.113.7",
+    "nymExitGatewayIp": "91.201.65.34",
+    "differ": true,
+    "clearnetProbeMs": 628,
+    "mixnetProbeMs": 11123
+  },
+  "nodeBypassCheck": {
+    "mechanism": "node:diagnostics_channel (net.client.socket)",
+    "tunnelSetupHosts": [
+      "validator.nymtech.net",
+      "nym-exit.hcloud.ltd"
+    ],
+    "appPhaseBypassHosts": [],
+    "verdict": "PASS"
   },
   "flows": [
     {
@@ -17,19 +28,19 @@
       "method": "eth_blockNumber",
       "target": "https://bsc-testnet-rpc.publicnode.com",
       "routedViaNym": true,
-      "clearnetMs": 299,
-      "mixnetMs": 22419,
-      "overheadRatio": 74.98,
-      "sampleOutput": "Block #149405310"
+      "clearnetMs": 246,
+      "mixnetMs": 23605,
+      "overheadRatio": 95.96,
+      "sampleOutput": "Block #149412308"
     },
     {
       "flowId": "bsc-rpc-gas-oracle",
       "method": "eth_gasPrice",
       "target": "https://bsc-testnet-rpc.publicnode.com",
       "routedViaNym": true,
-      "clearnetMs": 1105,
-      "mixnetMs": 1095,
-      "overheadRatio": 0.99,
+      "clearnetMs": 141,
+      "mixnetMs": 1061,
+      "overheadRatio": 7.52,
       "sampleOutput": "0.1 Gwei"
     },
     {
@@ -37,9 +48,9 @@
       "method": "eth_call (ERC-7984 cUSDCMock)",
       "target": "https://bsc-testnet-rpc.publicnode.com",
       "routedViaNym": true,
-      "clearnetMs": 154,
-      "mixnetMs": 1099,
-      "overheadRatio": 7.14,
+      "clearnetMs": 130,
+      "mixnetMs": 1081,
+      "overheadRatio": 8.32,
       "sampleOutput": "symbol=cUSDCMock"
     }
   ]

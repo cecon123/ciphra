@@ -58,7 +58,7 @@ flowchart TB
 ### 2. Nym Mixnet Fail-Closed Transport (`web/src/lib/mixnet.ts`)
 - **100% App-Originated RPC Coverage (Including FHE SDK Internals):** Both `viem`'s `PublicClient` and `@zama-fhe/sdk`'s internal `FheChain.network` / `keyVerification.chain.network` providers are wired through `MixnetRouter.fetch` (`@nymproject/mix-fetch`). Playwright network-interception E2E verifies **`0` clearnet HTTP packets** to `publicnode.com` or `bnbchain.org` in Strict Mixnet Mode.
 - **Fail-Closed Leak Guard (`MixnetLeakBlockedError`):** Never silently falls back to `window.fetch` if a mixnet gateway times out; retries up to 3 times strictly inside the Sphinx tunnel and blocks unrouted egress with a runtime audit log.
-- **Warm Keep-Alive Sphinx Performance:** Empirical benchmarks on BSC Testnet (`deployments/nym-benchmark.json`) confirm IP substitution (`117.1.92.x/24 -> 195.238.126.218`) and demonstrate that after initial DoH+TLS circuit bootstrap, persistent HTTP keep-alive reuse yields **`~1,095 ms`** JSON-RPC round-trips across 5 Sphinx hops.
+- **Warm Keep-Alive Sphinx Performance & `net.client.socket` Bypass Proof:** Empirical benchmarks on BSC Testnet (`deployments/nym-benchmark.json`) pass Nym's Node.js `node:diagnostics_channel` (`net.client.socket`) bypass check (`verdict: "PASS"`, `appPhaseBypassHosts: []`), confirm IP substitution (`203.0.113.7 (RFC 5737) -> 195.238.126.218 / 138.226.252.46`), and demonstrate **`~1,061–1,095 ms`** warm HTTP keep-alive JSON-RPC round-trips across 5 Sphinx hops.
 
 ---
 

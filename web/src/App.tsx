@@ -55,6 +55,7 @@ type ActiveTab = "treasury" | "claims" | "mixnet" | "proofs";
 type AclRoleLens = "public" | "auditor" | "worker" | "employer";
 
 const sharedMixnetRouter = new MixnetRouter({ initialMode: "strict-mixnet" });
+sharedMixnetRouter.installBrowserLeakGuard();
 
 function CiphraMark() {
   return (
